@@ -1,0 +1,70 @@
+
+//bmi genereted
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+    <div class="container">
+        <h1>BMI calculater</h1>
+        <form>
+            <p><label>height in kg:</label><input type="text" id="height"></p>
+            <p><label>Weight in kg:</label><input type="text" id="weight"></p>
+            <button id="a">Calculate</button>
+            <div id ="results"></div>
+              
+            <div id ="w">
+
+                <h3>Bmi weight guide</h3>
+                <p>user weight=less than 18.6</p>
+                <p>normal range=18.6 and 24.9</p>
+                <P>overweight=greater than 24.9</P>
+            </div>
+            
+        
+        </form>
+    </div>
+</body>
+<script>
+   const form= document.querySelector("form")
+
+   form.addEventListener('submit',function(e){
+    e.preventDefault();
+     const height= parseInt(document.querySelector('#height').value)
+      const weight=parseInt(document.querySelector('#weight').value)
+      const results=document.querySelector('#results')
+      const results2=document.querySelector('#results2')
+
+      if(height===""||height<0||isNaN(height)){
+        results.innerHTML=`please give a valid heigh${height}`;
+          }else if (weight===""||weight<0||isNaN(weight)){
+        results.innerHTML=`please give a valid height${weight}`
+      }else{
+         const bmi=(weight/((height*height)/10000))
+                  results.innerHTML=`<span>${bmi}</span>`;
+         if (bmi < 18.6) {
+    results.innerHTML = `Your BMI is ${bmi.toFixed(2)} <br> You are Underweight`;
+} 
+else if (bmi >= 18.6 && bmi <= 24.9) {
+    results.innerHTML = `Your BMI is ${bmi.toFixed(2)} <br> You are in Normal range`;
+} 
+else {
+    results.innerHTML = `Your BMI is ${bmi.toFixed(2)} <br> You are Overweight`;
+}
+
+
+
+       
+      }
+
+
+
+   });
+   
+
+</script>
+</html>
